@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.A.Z — ستاند QR لمحلك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Changa:wght@800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#000;--card:#0e0e0e;--line:#2a2a2a;--gold:#f5c542;--gold2:#ffd966;--tx:#fff;--mu:#9a9a9a;--ok:#3ddc84;--bad:#ff5a4a}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#fff;font-family:Cairo,system-ui,sans-serif;line-height:1.6;min-height:100vh}
+.w{max-width:760px;margin:auto;padding:0 16px 70px}
+h1{font-family:Changa,Cairo,sans-serif;font-weight:800;font-size:clamp(42px,13vw,104px);line-height:1.05;overflow-wrap:anywhere}
+h2{font-family:Changa,Cairo,sans-serif;font-weight:800;font-size:28px;margin:34px 0 12px;border-inline-start:8px solid var(--gold);padding-inline-start:12px;line-height:1.2}
+.mu{color:var(--mu)}.brand{font-family:Changa,Cairo,sans-serif;font-weight:800;font-size:20px;color:var(--gold);padding-top:22px}
+.hero2{margin:0 -16px;padding:10px 16px 38px;background:#000}
+.hero2 h1{margin:14px 0}.hero2 p{font-size:20px;color:#ddd;max-width:440px}
+.stripes{display:flex;gap:9px;align-items:flex-end;height:96px;direction:ltr;margin-top:6px}
+.stripes i{display:block;width:24px;background:var(--gold);transform:skewX(-24deg);transform-origin:bottom;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.stripes i:nth-child(1){height:44px}.stripes i:nth-child(2){height:70px;animation-delay:.12s}.stripes i:nth-child(3){height:96px;animation-delay:.24s}
+@keyframes up{from{transform:skewX(-24deg) scaleY(0)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #fff;border-bottom:2px solid #fff;margin:6px 0 22px}
+.steps div{padding:14px 10px;font-weight:700;font-size:14px;line-height:1.4}.steps div+div{border-inline-start:1px solid #333}
+.steps b{display:block;font:800 40px/1 Changa,Cairo;color:var(--gold);margin-bottom:6px}
+.card{background:#0e0e0e;border-top:4px solid var(--gold);border-radius:0;padding:22px;margin:18px 0;position:relative}
+.card.hot{background:var(--gold);color:#000}.hot .mu{color:#2b2205}.hot li{border-color:#0003}.hot li:before{color:#000}.hot .price{color:#000}.hot .btn{background:#000;color:var(--gold)}.hot .btn:hover{background:#fff;color:#000}
+.card.inv{background:#fff;color:#000;border-top:0;border-bottom:10px solid var(--gold)}
+.inv label{color:#444;font-weight:700}.inv input{background:#efefef;color:#000;border:0;border-bottom:3px solid #000;border-radius:0}.inv input:focus-visible{outline:0;background:#fff3c4}
+.inv .btn{background:#000;color:#fff}.inv .btn:hover{background:var(--gold);color:#000}
+.tag{position:absolute;top:-4px;left:0;background:#000;color:var(--gold);font:800 14px Changa,Cairo;padding:4px 16px}
+.price{font:800 78px/1 Changa,Cairo;color:var(--gold)}
+ul{list-style:none;padding:0;margin:14px 0}li{padding:9px 0;border-bottom:1px solid #ffffff1a;font-weight:600}li:before{content:"■";color:var(--gold);margin-left:10px;font-size:10px}
+.btn{display:inline-block;border:0;cursor:pointer;font:800 18px Changa,Cairo,sans-serif;padding:16px 24px;border-radius:0;background:var(--gold);color:#000;text-decoration:none;text-align:center;transition:background .15s,color .15s}
+.btn:hover{background:#fff}.btn.o{background:transparent;color:#fff;border:2px solid #fff}.btn.o:hover{background:#fff;color:#000}
+.btn.r{background:transparent;color:var(--bad);border:2px solid var(--bad)}.btn.r:hover{background:var(--bad);color:#000}
+.btn.full{display:block;width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+input,select,textarea{width:100%;background:#000;border:2px solid #333;color:#fff;border-radius:0;padding:12px 14px;font:600 16px Cairo;margin:4px 0 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{font-size:13px;color:var(--mu);display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.tabs{display:flex;gap:0;margin:16px 0;border:2px solid #fff}.tabs button{flex:1;padding:13px;border:0;background:#000;color:#fff;font:800 17px Changa,Cairo;cursor:pointer}
+.tabs button.on{background:#fff;color:#000}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.st div{background:#151515;border-top:3px solid var(--gold);padding:12px 6px;text-align:center}
+.st b{display:block;font:800 36px/1.1 Changa,Cairo;color:#fff}.st span{font-size:12px;color:var(--mu)}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.bar i{display:block;height:14px;background:var(--gold)}
+.pill{font:800 13px Changa,Cairo;padding:3px 14px}.pill.a{background:var(--ok);color:#000}.pill.s{background:var(--bad);color:#000}
+.link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:12px 0;padding:24px 20px;background:#fff;color:#000;border:0;border-inline-start:14px solid var(--gold);font:800 24px Changa,Cairo;cursor:pointer;text-align:right;transition:background .15s}
+.link:hover{background:var(--gold)}.link em{font-style:normal;font-size:28px}
+.hero{display:grid;place-items:center;margin:26px 0 8px}
+.qrt{width:150px;height:150px;padding:14px;background:var(--gold);display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.qrt b{background:#000;animation:bl 3.2s infinite}.qrt b.x{background:transparent;animation:none}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.qrt b,.stripes i{animation:none}}
+.note{background:#151515;border-inline-start:6px solid var(--gold);padding:12px 14px;margin:8px 0;font-size:15px}
+.modal{position:fixed;inset:0;background:#000d;display:grid;place-items:center;padding:16px;z-index:9}
+.modal>div{background:#0e0e0e;border-top:6px solid var(--gold);padding:22px;max-width:380px;width:100%;text-align:center}
+.qb{background:#fff;padding:12px;display:inline-block;margin:10px 0}
+.conv{display:flex;align-items:center;gap:14px;background:var(--gold);color:#000;padding:12px 16px;margin:12px 0;font-weight:700;line-height:1.3}.conv b{font:800 48px/1 Changa,Cairo}
+.wk{display:flex;gap:6px;height:130px;margin:10px 0}.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.wk i{display:block;width:100%;background:#fff}.wk span{font-size:11px;color:var(--mu)}.wk b{font-size:13px}
+body{overflow-x:hidden}
+#hd{display:flex;justify-content:space-between;align-items:center;margin:0 -16px;padding:12px 16px;position:sticky;top:0;z-index:5;background:#000d;backdrop-filter:blur(8px);border-bottom:1px solid #222}
+.logo{font:800 26px Changa,Cairo;color:var(--gold);text-decoration:none}
+.pbtn{display:flex;align-items:center;gap:10px;background:var(--gold);color:#000;font:800 17px Changa,Cairo;padding:9px 22px;text-decoration:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .15s}
+.pbtn:hover{background:#fff}.pbtn:focus-visible{outline:3px solid #fff}
+.s3{display:flex;gap:3px;align-items:flex-end;height:16px;direction:ltr}.s3 i{display:block;width:4px;background:#000;transform:skewX(-24deg)}.s3 i:nth-child(1){height:7px}.s3 i:nth-child(2){height:11px}.s3 i:nth-child(3){height:16px}
+.hero2{position:relative;overflow:hidden}.hero2:before{content:"QR";position:absolute;left:-14px;top:40px;font:800 300px/1 Changa,Cairo;color:transparent;-webkit-text-stroke:2px #f5c54240;direction:ltr;pointer-events:none}
+.hero2>*{position:relative}
+.band{background:var(--gold);color:#000;font:800 22px Changa,Cairo;padding:10px 0;margin:6px -30px 26px;white-space:nowrap;overflow:hidden;transform:rotate(-1.6deg);text-align:center}
+.fbk{background:transparent;color:#fff;border:2px solid #fff;border-inline-start:14px solid var(--gold)}.fbk:hover{background:#ffffff1a}
+.peak{display:flex;justify-content:space-between;background:#151515;border-inline-start:6px solid var(--gold);padding:10px 14px;margin-top:8px;font-weight:700}.peak b{font:800 20px Changa,Cairo;color:var(--gold)}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:14px 0}
+.stamps b{aspect-ratio:1;display:grid;place-items:center;border:2px solid #444;font:800 22px Changa,Cairo;color:#777}
+.stamps b.f{background:var(--gold);border-color:var(--gold);color:#000;animation:pop .35s both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.offer{background:var(--gold);color:#000;padding:14px 26px 14px 16px;margin:16px 0 0;font:800 22px/1.3 Changa,Cairo;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}.offer small{display:block;font-size:13px;font-weight:700}
+.small{font-size:12px;word-break:break-all;color:var(--mu)}
+.ts{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font:800 15px Changa,Cairo;padding:10px 22px;z-index:20}
+</style></head><body><div class="w"><div id="hd"><a class="logo" href="#/">M.A.Z</a><a class="pbtn" href="#/plans"><span class="s3"><i></i><i></i><i></i></span>الباقات</a></div><div id="app"></div></div>
+<script>
+const PH='201275977750';
+const PL={basic:['الأساسي',150,1500],pro:['برو',250,2500],premium:['بريميوم',400,4000]};
+const LK={google:'لينك تقييم جوجل',tiktok:'تيك توك',instagram:'انستجرام',facebook:'فيسبوك',whatsapp:'رقم واتساب (بصيغة 2010xxxxxxx)',maps:'لينك موقعك على خرائط جوجل',menu:'لينك المنيو أو الكتالوج'};
+const LN={google:'قيّمنا على جوجل',tiktok:'تابعنا على تيك توك',instagram:'تابعنا على انستجرام',facebook:'صفحتنا على فيسبوك',whatsapp:'كلمنا على واتساب',maps:'موقعنا على الخريطة',menu:'المنيو'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wan=p=>{p=String(p).replace(/\D/g,'');return p.startsWith('01')?'2'+p:p};const isOn=c=>c.active&&(!c.until||Date.now()<c.until);
+let db={clients:[],events:[],notes:[],feedback:[],loyalty:[]},A=false,SH=null,MODE='shop',AP='',SC='';
+try{AP=sessionStorage.getItem('maz_ap')||'';SC=localStorage.getItem('maz_code')||''}catch(e){}
+const cl=id=>db.clients.find(c=>c.id===id);
+const $=s=>document.querySelector(s),app=$('#app');
+const wa=t=>`https://wa.me/${PH}?text=${encodeURIComponent(t)}`;
+const day=d=>new Date(d).toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short'});
+const base=()=>location.origin+location.pathname;
+const url=(c,s)=>`${base()}#/s/${c.id}/${s}`;
+const norm=j=>({clients:j.clients||[],events:j.events||[],notes:j.notes||[],feedback:j.feedback||[],loyalty:j.loyalty||[]});
+const LOAD='<p class="mu" style="text-align:center;margin-top:90px;font-size:18px">لحظة…</p>';
+
+/* ===== اتصال بالسيرفر ===== */
+const api=async(path,o={})=>{const h={'content-type':'application/json'};if(o.admin)h['x-admin']=AP;if(o.code)h['x-code']=SC;
+ try{const r=await fetch('/api/'+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,s:r.status,j}}catch(e){return{ok:false,s:0,j:{}}}};
+const toast=t=>{let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';e.className='ts';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+const evt=(c,t)=>{try{fetch('/api/ev',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({c,t})})}catch(e){}};
+const TM={};
+const push=id=>{clearTimeout(TM[id]);TM[id]=setTimeout(()=>doPush(id),350)};
+async function doPush(id){const c=cl(id);if(!c)return;const b={phone:c.phone||'',msg:c.msg||'',offer:c.offer||'',links:c.links||{},lo:c.lo||{}};let r;
+ if(MODE==='admin'){Object.assign(b,{name:c.name,plan:c.plan,active:c.active,until:c.until||0});r=await api('admin/client/'+id,{m:'PUT',admin:1,b})}
+ else r=await api('shop/me',{m:'PUT',code:SC,b});
+ toast(r.ok?'اتحفظ':'مقدرناش نحفظ، جرّب تاني')}
+async function loadAdmin(){const r=await api('admin/data',{admin:1});if(r.ok){db=norm(r.j);A=true;return true}A=false;AP='';try{sessionStorage.removeItem('maz_ap')}catch(e){}return false}
+async function loadShop(){const r=await api('shop/me',{code:SC});if(r.ok){db=norm(r.j);SH=db.clients[0].id}else if(r.s===401){SC='';SH=null;try{localStorage.removeItem('maz_code')}catch(e){}}return r}
+
+function stats(ids){const e=db.events.filter(x=>ids.includes(x.c));const n=t=>e.filter(x=>x.t===t).length;
+ const days={};e.filter(x=>x.t==='qr'||x.t==='nfc').forEach(x=>{const k=day(x.d);days[k]=(days[k]||0)+1});
+ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);const a=+d,b=a+864e5;return[d.toLocaleDateString('ar-EG',{weekday:'short'}),e.filter(x=>(x.t==='qr'||x.t==='nfc')&&x.d>=a&&x.d<b).length]});
+ const hrs=Array(24).fill(0);e.filter(x=>x.t==='qr'||x.t==='nfc').forEach(x=>hrs[new Date(x.d).getHours()]++);const mh=Math.max(...hrs),peak=mh?hrs.indexOf(mh):-1;
+ return{wk,peak,qr:n('qr'),nfc:n('nfc'),google:n('go_google'),tiktok:n('go_tiktok'),instagram:n('go_instagram'),facebook:n('go_facebook'),whatsapp:n('go_whatsapp'),days:Object.entries(days).sort((a,b)=>b[1]-a[1]).slice(0,5)}}
+function statHtml(s){const mx=Math.max(1,...s.days.map(d=>d[1]));
+ return`<div class="st"><div><b>${s.qr}</b><span>مسحات QR</span></div><div><b>${s.nfc}</b><span>لمسات NFC</span></div><div><b>${s.google}</b><span>دخلوا قيّموا</span></div><div><b>${s.tiktok}</b><span>تيك توك</span></div><div><b>${s.instagram}</b><span>انستجرام</span></div><div><b>${s.facebook}</b><span>فيسبوك</span></div></div>
+ <div class="conv"><b>${s.qr+s.nfc?Math.min(100,Math.round(s.google/(s.qr+s.nfc)*100)):0}%</b><span>من الزباين اللي مسحوا دخلوا قيّموا على جوجل</span></div><div class="wk">${s.wk.map(d=>`<div><b>${d[1]}</b><i style="height:${4+d[1]/Math.max(1,...s.wk.map(x=>x[1]))*70}px"></i><span>${d[0]}</span></div>`).join('')}</div><div class="peak"><span>ساعة الذروة</span><b>${s.peak>=0?(s.peak%12||12)+' '+(s.peak<12?'صباحًا':'مساءً'):'-'}</b></div><div class="mu" style="font-size:13px;margin-top:10px">أحسن الأيام</div>${s.days.length?s.days.map(d=>`<div class="bar"><span style="width:90px">${d[0]}</span><i style="width:${d[1]/mx*60}%"></i><b>${d[1]}</b></div>`).join(''):'<div class="mu">لسه مفيش زيارات. أول مسحة هتظهر هنا.</div>'}`}
+function linkInputs(c){return Object.keys(LK).map(k=>`<label>${LK[k]}<input dir="ltr" value="${esc((c.links||{})[k]||'')}" onchange="setL('${c.id}','${k}',this.value)"></label>`).join('')}
+window.setL=(id,k,v)=>{const c=cl(id);c.links=c.links||{};c.links[k]=v.trim();push(id)};
+const href=(k,v)=>/^https?:/.test(v)?v:k==='whatsapp'?'https://wa.me/'+wan(v):'https://'+v;
+
+/* ===== Public ===== */
+function plans(){app.innerHTML=`<div class="brand">M.A.Z</div><div class="hero"><div class="qrt">${'1110111100010110101011010111101111010011000101110'.split('').map(x=>`<b class="${x==='1'?'':'x'}" style="animation-delay:${Math.random()*3}s"></b>`).join('')}</div></div>
+<h1>ستاند QR لمحلك</h1><p class="mu">ستاند واحد وتلات مستويات اهتمام. اختار اللي يناسب محلك، والستاند نفسه 250 جنيه مرة واحدة، مجانًا لو دفعت سنة.</p>
+${Object.entries(PL).map(([k,[n,p,y]],i)=>`<div class="card ${i==1?'hot':''}">${i==1?'<span class="tag">الأكثر طلبًا</span>':''}<div class="row"><h2 style="margin:0">${n}</h2><div class="mu" style="text-align:left">${['QR بس','QR + NFC','QR + NFC + متابعة كاملة'][i]}</div></div>
+<div class="price">${p} <small class="mu" style="font-size:16px;font-weight:600">جنيه في الشهر</small></div><div class="mu">أو ${y} جنيه في السنة — شهرين مجانًا</div>
+<ul>${[['ستاند QR مخصص باسم محلك','ضغطة واحدة تفتح تقييم جوجل','لينكات تيك توك وانستجرام وفيسبوك','صفحة أرقام بتوريك كل مسح وكل ضغطة','تغيير أي لينك في أي وقت والـQR ثابت'],['كل حاجة في الأساسي','شريحة NFC جوّه الستاند','لمسة واحدة بأي موبايل من غير كاميرا','عدّ NFC لوحده وQR لوحده','تقرير بأحسن الأيام'],['كل حاجة في برو','متابعة شهرية طول الشهر','صيانة مجانية','إضافات مجانية لما تحتاجها','دعم بأولوية — إنت أول واحد']][i].map(x=>`<li>${x}</li>`).join('')}</ul>
+<a class="btn ${i==1?'o':''} full" target="_blank" href="${wa('عايز باقة '+n+' لستاند الـQR')}">اطلب الباقة على واتساب</a></div>`).join('')}
+<p style="text-align:center;margin:24px 0"><a class="btn" target="_blank" href="${wa('عايز أعرف أكتر عن ستاندات QR')}">تواصل معنا على واتساب</a></p>
+<p class="mu" style="text-align:center;font-size:13px">ستاندات QR بتشتغل لمحلك — M.A.Z<br><a href="#/" class="mu">الرئيسية</a></p>`}
+async function pub(id,src){
+ app.innerHTML=LOAD;
+ let t='';try{const k='sc_'+id+src;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');t='&t=1'}}catch(e){t='&t=1'}
+ const r=await api('pub/'+encodeURIComponent(id)+'?src='+(src==='nfc'?'nfc':'qr')+t);
+ if(r.s===0){app.innerHTML=`<div class="card" style="text-align:center;margin-top:60px"><h2>مفيش اتصال</h2><p class="mu">تأكد من النت وجرّب تاني.</p><button class="btn" onclick="route()">إعادة المحاولة</button></div>`;return}
+ if(!r.ok||r.j.off){const nf=r.s===404;app.innerHTML=`<div class="card" style="text-align:center;margin-top:60px"><h2>${nf?'الستاند ده مش موجود':'الخدمة موقوفة مؤقتًا'}</h2><p class="mu">${nf?'الكود اللي مسحته مش مظبوط.':'الستاند ده مش شغال دلوقتي. لو إنت صاحب المحل كلّم M.A.Z يجدد الاشتراك.'}</p><a class="btn" target="_blank" href="${wa('عايز أجدد اشتراك الستاند')}">كلّمنا على واتساب</a></div>`;return}
+ const c=r.j;db={clients:[c],events:[],notes:[],feedback:[],loyalty:[]};
+ const ks=Object.keys(c.links||{}).filter(k=>c.links[k]&&LN[k]);
+ app.innerHTML=`<div style="margin-top:26px"><div class="stripes"><i></i><i></i><i></i></div><div class="brand" style="padding-top:12px">أهلًا بيك في</div><h1>${esc(c.name)}</h1><p class="mu">${esc(c.msg||'اختار اللي يناسبك')}</p>${c.offer?`<div class="offer"><small>عرض اليوم</small>${esc(c.offer)}</div>`:''}</div><div style="margin-top:24px">${ks.length?ks.map(k=>`<button class="link" onclick="go('${id}','${k}')"><span>${LN[k]}</span><em>◂</em></button>`).join(''):'<p class="mu" style="text-align:center">المحل لسه ما ضافش لينكاته.</p>'}${c.phone?`<a class="link" style="text-decoration:none" href="tel:${esc(c.phone)}"><span>اتصل بينا</span><em>◂</em></a>`:''}${c.lo_on?`<button class="link" onclick="loy('${id}')"><span>كارت الولاء — اجمع واكسب</span><em>◂</em></button>`:''}<button class="link fbk" onclick="fb('${id}')"><span>اترك ملاحظة للمحل</span><em>◂</em></button></div>`}
+window.go=(id,k)=>{evt(id,'go_'+k);window.open(href(k,cl(id).links[k]),'_blank')};
+
+/* ===== QR modal ===== */
+window.showQR=(id)=>{const c=cl(id),m=document.createElement('div');m.className='modal';m.innerHTML=`<div><h2 style="margin:0">${esc(c.name)}</h2><div class="mu">الـQR ده ثابت. غيّر اللينكات براحتك وهو مش هيتغيّر</div><div class="qb" id="qq"></div>
+<div class="small">QR: ${url(c,'qr')}</div><div class="small" style="margin-top:6px">اكتب على شريحة NFC: ${url(c,'nfc')}</div><div class="row" style="margin-top:14px"><button class="btn" id="dl">تحميل الصورة</button><button class="btn o" id="cx">إغلاق</button></div></div>`;
+ document.body.appendChild(m);$('#cx').onclick=()=>m.remove();
+ if(!window.QRCode){$('#qq').textContent='مكتبة الـQR مش متحمّلة. تأكد من النت وجرّب تاني.';return}
+ new QRCode($('#qq'),{text:url(c,'qr'),width:230,height:230,correctLevel:QRCode.CorrectLevel.H});
+ $('#dl').onclick=()=>{const cv=$('#qq canvas'),im=$('#qq img'),a=document.createElement('a');a.href=cv?cv.toDataURL():im.src;a.download='qr-'+c.name+'.png';a.click()}};
+
+/* ===== Admin ===== */
+let tab='c';
+function admin(){
+ if(!A){app.innerHTML=`<div class="brand">M.A.Z</div><h1>الإدارة</h1><div class="card"><label>كلمة السر</label><input type="password" id="pw" autocomplete="off" onkeydown="if(event.key==='Enter')login()"><button class="btn full" onclick="login()">دخول</button><div id="er" style="color:var(--bad);margin-top:8px"></div></div>`;return}
+ const nav=`<div class="brand">M.A.Z — الإدارة</div><div class="tabs"><button class="${tab=='c'?'on':''}" onclick="T('c')">العملاء</button><button class="${tab=='r'?'on':''}" onclick="T('r')">التقارير</button><button class="${tab=='n'?'on':''}" onclick="T('n')">الإشعارات</button></div>`;
+ let b='';
+ if(tab=='c')b=`<div class="row"><button class="btn o" onclick="demo()">املى بيانات تجريبية للعرض</button><button class="btn r" onclick="undemo()">امسح التجريبي</button></div><div class="card"><h2 style="margin:0 0 8px">عميل جديد</h2><label>اسم المحل</label><input id="nn"><label>الباقة</label><select id="np">${Object.entries(PL).map(([k,v])=>`<option value="${k}">${v[0]} — ${v[1]} جنيه</option>`).join('')}</select><button class="btn full" onclick="addC()">إضافة العميل</button></div>`+
+ (db.clients.length?db.clients.map(c=>`<div class="card"><div class="row"><h2 style="margin:0">${esc(c.name)}</h2><span class="pill ${isOn(c)?'a':'s'}" style="flex:0">${isOn(c)?'شغال':'موقوف'}</span></div>
+ <div class="mu" style="font-size:13px">كود دخول المحل: <b style="color:var(--gold2)">${esc(c.code)}</b> · ${PL[c.plan][0]}${c.phone?' · '+esc(c.phone):''} · ${c.until?(Date.now()<c.until?'باقي '+Math.ceil((c.until-Date.now())/864e5)+' يوم':'الاشتراك خلص'):'من غير تاريخ انتهاء'}</div>
+ <div class="row" style="margin-top:10px"><button class="btn ${c.active?'r':''}" onclick="tg('${c.id}')">${c.active?'إيقاف الـQR للشهر ده':'تشغيل الـQR'}</button><button class="btn o" onclick="showQR('${c.id}')">عرض الـQR</button><button class="btn" onclick="ext('${c.id}')">+30 يوم</button></div>
+ <details style="margin-top:12px"><summary class="mu" style="cursor:pointer">لينكات وإعدادات</summary><label style="margin-top:8px">الباقة</label><select onchange="cl('${c.id}').plan=this.value;push('${c.id}');admin()">${Object.entries(PL).map(([k,v])=>`<option value="${k}" ${k==c.plan?'selected':''}>${v[0]}</option>`).join('')}</select>${linkInputs(c)}<button class="btn r" onclick="del('${c.id}')">حذف العميل</button></details>${statHtml(stats([c.id]))}</div>`).join(''):'<p class="mu">مفيش عملاء لسه. ضيف أول محل من فوق.</p>');
+ if(tab=='r')b=`<div class="card" style="background:var(--gold);color:#000"><div style="font-weight:700">الدخل الشهري المتوقع</div><div class="price" style="color:#000">${db.clients.filter(isOn).reduce((a,c)=>a+PL[c.plan][1],0)} <small style="font-size:18px">جنيه</small></div><div style="font-weight:700">من ${db.clients.filter(isOn).length} محل شغال</div></div><div class="card"><h2 style="margin:0 0 6px">كل العملاء</h2>${statHtml(stats(db.clients.map(c=>c.id)))}</div>`+db.clients.map(c=>{const s=stats([c.id]);return`<div class="card"><b>${esc(c.name)}</b><div class="mu">QR ${s.qr} · NFC ${s.nfc} · جوجل ${s.google} · تيك توك ${s.tiktok} · انستجرام ${s.instagram} · فيسبوك ${s.facebook}</div></div>`}).join('');
+ if(tab=='n')b=`<div class="card"><h2 style="margin:0 0 8px">ابعت إشعار</h2><label>لمين</label><select id="nt"><option value="all">كل المحلات</option>${db.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>الرسالة</label><textarea id="nm" rows="4"></textarea><button class="btn full" onclick="sendN()">إرسال</button></div><p class="mu" style="font-size:13px">الإشعار بيظهر للمحل جوّه صفحته بعد ما يدخل بكوده.</p>`+db.notes.slice().reverse().map(n=>`<div class="note">${esc(n.text)}<div class="mu" style="font-size:12px">${n.to=='all'?'للكل':esc(cl(n.to)?.name||'')} · ${day(n.d)}</div></div>`).join('');
+ app.innerHTML=nav+b+`<p><a href="#/" class="mu">رجوع للصفحة الرئيسية</a> · <a href="#/admin" class="mu" onclick="aout()">خروج</a></p>`}
+const refresh=async()=>{await loadAdmin();admin()};
+window.T=t=>{tab=t;admin()};
+window.aout=()=>{A=false;AP='';try{sessionStorage.removeItem('maz_ap')}catch(e){}admin()};
+window.login=async()=>{AP=$('#pw').value;const r=await api('admin/login',{m:'POST',admin:1});if(r.ok){try{sessionStorage.setItem('maz_ap',AP)}catch(e){}await refresh()}else{AP='';$('#er').textContent=r.s===429?'محاولات كتير. استنى شوية وجرّب تاني.':r.s===0?'مفيش اتصال بالسيرفر.':'كلمة السر غلط. جرّب تاني.'}};
+window.addC=async()=>{const n=$('#nn').value.trim();if(!n){$('#nn').focus();return}await api('admin/client',{m:'POST',admin:1,b:{name:n,plan:$('#np').value}});await refresh()};
+window.tg=id=>{const c=cl(id);c.active=!c.active;push(id);admin()};
+window.ext=id=>{const c=cl(id);c.until=Math.max(Date.now(),c.until||0)+30*864e5;c.active=true;push(id);admin()};
+window.del=async id=>{if(confirm('تحذف العميل ده وكل أرقامه؟')){await api('admin/client/'+id,{m:'DELETE',admin:1});await refresh()}};
+window.sendN=async()=>{const t=$('#nm').value.trim();if(!t)return;await api('admin/note',{m:'POST',admin:1,b:{to:$('#nt').value,text:t}});await refresh()};
+window.demo=async()=>{toast('بنجهّز البيانات…');await api('admin/demo',{m:'POST',admin:1});await refresh()};
+window.undemo=async()=>{await api('admin/demo',{m:'DELETE',admin:1});await refresh()};
+
+/* ===== Shop ===== */
+function shop(){
+ const c=SH&&cl(SH);
+ if(!c){app.innerHTML=`<div class="hero2"><div class="stripes"><i></i><i></i><i></i></div><h1>أهلًا بيك.<br>محلك يستاهل ستاند يتشاف.</h1><p>سجّل في دقيقة، ادخل غرفتك، واطبع الـQR.</p></div><div class="band">QR ■ NFC ■ تقييمات جوجل ■ تيك توك ■ انستجرام ■ فيسبوك ■ QR ■ NFC ■ تقييمات جوجل ■ تيك توك</div><div class="steps"><div><b>١</b>اكتب بيانات محلك</div><div><b>٢</b>ادخل غرفتك لوحدك</div><div><b>٣</b>اطلّع الـQR واطبعه</div></div><div class="card inv"><label>اسم المحل</label><input id="rn"><label>رقم موبايلك</label><input id="rp" dir="ltr" inputmode="tel">${Object.keys(LK).map(k=>`<label>${LK[k]}</label><input id="r_${k}" dir="ltr">`).join('')}<button class="btn full" onclick="shSign()">افتح غرفتي واطلّع الـQR</button><div id="er2" style="color:var(--bad);margin-top:8px"></div></div><div class="card"><label>عندك حساب؟ اكتب كود المحل</label><input id="sc" dir="ltr" autocomplete="off" onkeydown="if(event.key==='Enter')shLogin()"><button class="btn o full" onclick="shLogin()">دخول</button><div id="er" style="color:var(--bad);margin-top:8px"></div></div><p class="mu" style="text-align:center;font-size:13px"><a href="#/plans" class="mu">الباقات والأسعار</a></p>`;return}
+ const ns=db.notes.filter(n=>n.to==='all'||n.to===c.id);
+ app.innerHTML=`<div class="brand">M.A.Z</div><h1>${esc(c.name)}</h1><span class="pill ${isOn(c)?'a':'s'}">${isOn(c)?'الستاند شغال':'الستاند موقوف — كلّم M.A.Z'}</span>
+ ${ns.length?'<h2>إشعارات</h2>'+ns.slice().reverse().map(n=>`<div class="note">${esc(n.text)}<div class="mu" style="font-size:12px">${day(n.d)}</div></div>`).join(''):''}
+ <h2>الـQR بتاعك</h2><div class="card" style="text-align:center"><div class="qb" id="mq"></div><div class="mu" style="font-size:13px">اطبعه وحطّه في محلك. ثابت حتى لو غيّرت لينكاتك.</div><div class="row" style="margin-top:12px"><button class="btn" onclick="showQR('${c.id}')">تحميل الصورة</button><button class="btn o" onclick="printQR('${c.id}')">اطبع كارت جاهز</button><button class="btn o" onclick="cp('${url(c,'nfc')}');this.textContent='اتنسخ'">انسخ لينك NFC</button></div><div class="mu" style="font-size:13px;margin-top:10px">كود دخولك: <b style="color:var(--gold2)">${esc(c.code)}</b> — احفظه عشان ترجع غرفتك</div></div>
+ <h2>رقمك ولينكاتك</h2><div class="card"><label>رقم موبايلك</label><input dir="ltr" value="${esc(c.phone||'')}" onchange="cl('${c.id}').phone=this.value.trim();push('${c.id}')"><label>رسالة ترحيب للزباين</label><input value="${esc(c.msg||'')}" placeholder="مثلًا: رأيك يفرق معانا" onchange="cl('${c.id}').msg=this.value.trim();push('${c.id}')"><label>عرض اليوم (بيظهر للزباين فوق)</label><input value="${esc(c.offer||'')}" placeholder="مثلًا: كل مشروب بارد 2+1 النهاردة" onchange="cl('${c.id}').offer=this.value.trim();push('${c.id}')">${linkInputs(c)}<div class="mu" style="font-size:13px">بتتحفظ أول ما تكتب.</div></div>
+ <h2>كارت الولاء</h2><div class="card"><label>عدد الأختام لحد الهدية (من 3 لـ 15، سيبه فاضي لو مش عايز)</label><input type="number" inputmode="numeric" min="3" max="15" value="${c.lo&&c.lo.n?c.lo.n:''}" onchange="setLo('${c.id}','n',this.value)"><label>الهدية</label><input value="${esc(c.lo?c.lo.reward:'')}" placeholder="مثلًا: قهوة مجانية" onchange="setLo('${c.id}','reward',this.value)"><label>كود الكاشير (4 أرقام)</label><input inputmode="numeric" maxlength="4" value="${esc(c.lo?c.lo.pin:'')}" onchange="setLo('${c.id}','pin',this.value)"><div class="mu" style="font-size:13px">الكاشير بيكتب الكود ده عشان يختم للزبون. الكارت بيظهر للزباين لما تملّى التلات خانات.</div><div class="st"><div><b>${db.loyalty.filter(x=>x.c===c.id).length}</b><span>عملاء الكارت</span></div><div><b>${db.events.filter(x=>x.c===c.id&&x.t==='stamp').length}</b><span>أختام اتدّت</span></div><div><b>${db.events.filter(x=>x.c===c.id&&x.t==='redeem').length}</b><span>هدايا اتسلّمت</span></div></div></div>${(()=>{const f=db.feedback.filter(x=>x.c===c.id).reverse();return f.length?'<h2>ملاحظات الزباين</h2>'+f.map(x=>`<div class="note">${esc(x.text)}<div class="mu" style="font-size:12px">${esc(x.name||'زبون')} · ${day(x.d)}${x.phone?` · <a class="mu" target="_blank" href="https://wa.me/${wan(x.phone)}">رد على واتساب</a>`:''}</div></div>`).join(''):''})()}<h2>أرقامك <small class="mu" style="font-size:13px;font-family:Cairo">آخر 90 يوم</small></h2><div class="card">${statHtml(stats([c.id]))}<button class="btn o full" style="margin-top:12px" onclick="shareRep('${c.id}')">ابعت تقريرك على واتساب</button><button class="btn o full" style="margin-top:8px" onclick="csv('${c.id}')">حمّل قايمة العملاء (Excel)</button></div><p><a href="#/plans" class="mu">الباقات</a> · <a href="#/" onclick="out()" class="mu">خروج</a></p>`;
+ if(window.QRCode)new QRCode($('#mq'),{text:url(c,'qr'),width:200,height:200,correctLevel:QRCode.CorrectLevel.H})}
+window.out=()=>{SH=null;SC='';try{localStorage.removeItem('maz_code')}catch(e){}route()};
+window.shLogin=async()=>{const v=$('#sc').value.trim().toUpperCase();if(!v)return;SC=v;const r=await loadShop();if(r.ok){try{localStorage.setItem('maz_code',SC)}catch(e){}shop()}else{SC='';$('#er').textContent=r.s===429?'محاولات كتير. استنى شوية وجرّب تاني.':r.s===0?'مفيش اتصال بالسيرفر.':'الكود غلط. اطلبه من M.A.Z.'}};
+window.printQR=id=>{const c=cl(id),cv=$('#mq canvas'),im=$('#mq img'),u=cv?cv.toDataURL():im.src,w=window.open('');w.document.write(`<body dir=rtl style="font-family:sans-serif;text-align:center;padding:40px"><h1>${esc(c.name)}</h1><img src="${u}" width=320><h2>امسح وقيّمنا</h2><p>M.A.Z</p></body>`);w.document.close();setTimeout(()=>w.print(),400)};
+window.cp=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
+window.shareRep=id=>{const c=cl(id),s=stats([id]);window.open('https://wa.me/?text='+encodeURIComponent(`تقرير ${c.name}\nمسحات QR: ${s.qr}\nلمسات NFC: ${s.nfc}\nدخلوا قيّموا: ${s.google}\nتيك توك: ${s.tiktok} | انستجرام: ${s.instagram} | فيسبوك: ${s.facebook}\nأحسن يوم: ${s.days[0]?s.days[0][0]:'-'}`))};
+window.setLo=(id,k,v)=>{const c=cl(id);c.lo=c.lo||{n:0,reward:'',pin:''};c.lo[k]=k==='n'?(parseInt(v)||0):v.trim();push(id)};
+window.csv=id=>{const c=cl(id),rows=[['الاسم','الموبايل','المصدر','التاريخ']],dt=d=>d?new Date(d).toLocaleDateString('ar-EG'):'';
+ db.feedback.filter(x=>x.c===id&&x.phone).forEach(x=>rows.push([x.name,x.phone,'ملاحظة',dt(x.d)]));
+ db.loyalty.filter(x=>x.c===id).forEach(x=>rows.push(['',x.p,'كارت ولاء ('+x.s+' ختم)',dt(x.d)]));
+ const t='﻿'+rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='عملاء-'+c.name+'.csv';a.click()};
+window.fb=id=>{const c=cl(id),m=document.createElement('div');m.className='modal';m.innerHTML=`<div style="text-align:right"><h2 style="margin:0 0 10px">اترك ملاحظة لـ ${esc(c.name)}</h2><textarea id="ft" rows="4" maxlength="1000" placeholder="اكتب رأيك أو شكوتك. هتوصل للمحل مباشرة"></textarea><input id="fn" maxlength="60" placeholder="اسمك (اختياري)"><input id="fp" dir="ltr" inputmode="tel" maxlength="20" placeholder="رقمك لو عايزهم يردوا عليك (اختياري)"><div class="small" style="margin-bottom:10px">لو كتبت رقمك هيتحفظ عند المحل عشان يرد عليك بس.</div><div id="fe" style="color:var(--bad);margin-bottom:8px"></div><div class="row"><button class="btn" id="fs">إرسال</button><button class="btn o" id="fc">إلغاء</button></div></div>`;document.body.appendChild(m);$('#fc').onclick=()=>m.remove();
+ $('#fs').onclick=async()=>{const t=$('#ft').value.trim();if(!t){$('#ft').focus();return}$('#fs').disabled=true;
+  const r=await api('fb',{m:'POST',b:{c:id,text:t,name:$('#fn').value.trim(),phone:$('#fp').value.trim()}});
+  if(!r.ok){$('#fs').disabled=false;$('#fe').textContent=r.s===429?'ملاحظات كتير في وقت قصير. جرّب بعد شوية.':'مقدرناش نبعتها، جرّب تاني.';return}
+  m.innerHTML='<div><h2 style="border:0;padding:0">شكرًا ليك</h2><p class="mu">ملاحظتك وصلت للمحل</p><button class="btn full" id="fx">تمام</button></div>';$('#fx').onclick=()=>m.remove()}};
+window.shSign=async()=>{const n=$('#rn').value.trim(),p=$('#rp').value.trim();if(!n||p.replace(/\D/g,'').length<10){$('#er2').textContent='اكتب اسم المحل ورقم موبايل صحيح.';return}
+ const links={};Object.keys(LK).forEach(k=>{const v=$('#r_'+k).value.trim();if(v)links[k]=v});
+ const r=await api('signup',{m:'POST',b:{name:n,phone:p,links}});
+ if(!r.ok){$('#er2').textContent=r.s===429?'تسجيلات كتير دلوقتي. جرّب بعد شوية.':'حصلت مشكلة، جرّب تاني.';return}
+ SC=r.j.code;try{localStorage.setItem('maz_code',SC)}catch(e){}await loadShop();shop()};
+
+/* ===== Loyalty ===== */
+window.loy=id=>{const c=cl(id),m=document.createElement('div');m.className='modal';document.body.appendChild(m);let ph='',st={s:0};try{ph=localStorage.getItem('maz_ph')||''}catch(e){}
+ const ask=()=>{m.innerHTML=`<div style="text-align:right"><h2 style="margin:0 0 10px">كارت الولاء</h2><label>رقم موبايلك عشان كارتك يتحفظ</label><input id="lp" dir="ltr" inputmode="tel" value="${esc(ph)}"><div class="row"><button class="btn" id="lg">افتح كارتي</button><button class="btn o" id="lx">إغلاق</button></div></div>`;$('#lx').onclick=()=>m.remove();$('#lg').onclick=async()=>{const v=$('#lp').value.replace(/\D/g,'');if(v.length<10){$('#lp').focus();return}ph=v;try{localStorage.setItem('maz_ph',v)}catch(e){}
+  const r=await api('loy',{m:'POST',b:{id,phone:ph,action:'get'}});if(!r.ok){$('#lp').focus();return}st=r.j;show('')}};
+ const show=msg=>{const s=st.s,n=c.lo.n,full=s>=n;m.innerHTML=`<div style="text-align:right"><h2 style="margin:0 0 4px">${esc(c.name)}</h2><div class="mu">${full?'مبروك! كارتك كمّل':s+' من '+n+' أختام'} — الهدية: ${esc(c.lo.reward)}</div><div class="stamps">${Array.from({length:n},(_,i)=>`<b class="${i<s?'f':''}">${i<s?'✓':i+1}</b>`).join('')}</div>${msg?`<div class="note">${msg}</div>`:''}<label>كود الكاشير</label><input id="lc" inputmode="numeric" maxlength="4" type="password"><div class="row"><button class="btn" id="ls">${full?'تم استلام الهدية':'اختم الكارت'}</button><button class="btn o" id="lx">إغلاق</button></div></div>`;
+  $('#lx').onclick=()=>m.remove();
+  $('#ls').onclick=async()=>{$('#ls').disabled=true;const r=await api('loy',{m:'POST',b:{id,phone:ph,action:'stamp',pin:$('#lc').value}});
+   if(r.s===403){show('الكود غلط');return}
+   if(r.s===429){show(r.j.error==='locked'?'محاولات كتير. استنى شوية':'الكارت اتختم من شوية. جرّب بعد كام ساعة');return}
+   if(!r.ok){show('حصلت مشكلة، جرّب تاني');return}
+   st=r.j;show(r.j.done==='redeem'?'اتسلّمت الهدية. كارت جديد بدأ':(st.s>=c.lo.n?'مبروك! خلصت الأختام':'تمام، اتختم'))}};
+ ask()};
+
+/* ===== Router ===== */
+async function route(){const p=location.hash.replace('#/','').split('/');scrollTo(0,0);
+ if(p[0]==='s')await pub(p[1],p[2]||'qr');
+ else if(p[0]==='admin'){MODE='admin';if(!A&&AP){app.innerHTML=LOAD;await loadAdmin()}admin()}
+ else if(p[0]==='plans')plans();
+ else{MODE='shop';if(SC){app.innerHTML=LOAD;const r=await loadShop();if(!r.ok&&r.s!==401){app.innerHTML=`<div class="card" style="text-align:center;margin-top:60px"><h2>مفيش اتصال</h2><p class="mu">تأكد من النت وجرّب تاني.</p><button class="btn" onclick="route()">إعادة المحاولة</button></div>`;return}}shop()}}
+window.route=route;
+addEventListener('hashchange',route);route();
+</script></body></html>
